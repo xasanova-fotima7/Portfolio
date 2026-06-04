@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Cyber Princess</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #03001e;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-cyber {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* PLAZMA FON EFFEKTLARI */
+        .animated-space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #03001e, #12002b, #050014, #1a0033);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .plasma-wave-1 {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 0, 127, 0.18) 0%, transparent 70%);
+            top: -20%;
+            left: -10%;
+            z-index: -1;
+            animation: floatWave1 25s infinite alternate ease-in-out;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        .plasma-wave-2 {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(189, 0, 255, 0.15) 0%, transparent 70%);
+            bottom: -15%;
+            right: -10%;
+            z-index: -1;
+            animation: floatWave2 30s infinite alternate-reverse ease-in-out;
+            filter: blur(70px);
+            pointer-events: none;
+        }
+
+        @keyframes floatWave1 {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            100% { transform: translate(150px, 100px) scale(1.3) rotate(180deg); }
+        }
+
+        @keyframes floatWave2 {
+            0% { transform: translate(0, 0) scale(1.2) rotate(0deg); }
+            100% { transform: translate(-120px, -150px) scale(0.8) rotate(-180deg); }
+        }
+
+        /* NEON PORLASH EFFEKTI */
+        .cyber-pink-text {
+            color: #fff;
+            text-shadow: 0 0 7px #fff, 0 0 15px #ff007f, 0 0 30px #ff007f, 0 0 45px #ff007f;
+        }
+        
+        .cyber-cyan-text {
+            color: #fff;
+            text-shadow: 0 0 7px #fff, 0 0 15px #00f2fe, 0 0 30px #00f2fe;
+        }
+
+        /* MATN SILLIQ TRANZITSIYASI */
+        .text-smooth-transition {
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .text-clear {
+            opacity: 1;
+            filter: blur(0px);
+        }
+
+        .text-blurred {
+            opacity: 0;
+            filter: blur(15px);
+        }
+
+        /* Neon kiber tayoqcha cursor */
+        .cyber-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #ff007f;
+            text-shadow: 0 0 10px #ff007f;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* SICHQONCHA UCHQUNLARI */
+        .magic-sparkle {
+            position: fixed;
+            pointer-events: none !important;
+            border-radius: 50%;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            opacity: 1;
+            animation: sparkleFade 0.7s forwards ease-out;
+        }
+
+        @keyframes sparkleFade {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        }
+
+        /* GLAMUR KIBER-KARTA MODAL UCHUN */
+        .fatima-card {
+            background: rgba(18, 0, 35, 0.75);
+            border: 2px solid rgba(255, 0, 127, 0.4);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.25), inset 0 0 20px rgba(189, 0, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 24px;
+        }
+
+        /* Mobil menyu yon panel dizayni */
+        #mobile-menu {
+            background: rgba(12, 3, 31, 0.98);
+            box-shadow: -10px 0 30px rgba(255, 0, 127, 0.25);
+            border-left: 2px solid #ff007f;
+        }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #03001e; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#ff007f, #bd00ff);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-pink-600 selection:text-white">
+
+    <div class="animated-space-bg"></div>
+    <div class="plasma-wave-1"></div>
+    <div class="plasma-wave-2"></div>
+
+    <audio id="cyber-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#03001e]/80 backdrop-blur-3xl border-b border-pink-500/10 py-3 px-4 md:px-8 lg:px-12 flex justify-between items-center">
+        <div class="text-2xl font-black font-cyber tracking-widest cyber-pink-text flex items-center gap-1.5 shrink-0">
+            FATIMA <i class="bi bi-flower1 text-pink-400 text-xl animate-spin" style="animation-duration: 10s;"></i>
+        </div>
+        
+        <div class="hidden xl:flex items-center space-x-4 font-cyber text-[10px] uppercase tracking-wider">
+            <a href="index.html" class="text-white border-b-2 border-pink-500 pb-1 cyber-pink-text">Home</a>
+            <a href="about.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">About</a>
+            <a href="skills.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Skills</a>
+            <a href="projects.html" onclick="playCyberSound()" class="text-gray-400 hover:text-purple-400 transition-all">Projects</a>
+            <a href="arcade.html" onclick="playCyberSound()" class="text-gray-400 hover:text-yellow-400 transition-all flex items-center gap-1"><i class="bi bi-joystick"></i> Arcade</a>
+            <a href="blog.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Blog</a>
+            <a href="dashboard.html" onclick="playCyberSound()" class="text-gray-400 hover:text-cyan-400 transition-all"><i class="bi bi-cpu"></i> Dashboard</a>
+            <a href="terminal.html" onclick="playCyberSound()" class="text-gray-400 hover:text-green-400 transition-all"><i class="bi bi-terminal"></i> Terminal</a>
+            <a href="changelog.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Changelog</a>
+            <a href="settings.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Config</a>
+            <a href="contact.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Contact</a>
+        </div>
+        
+        <div class="hidden sm:flex items-center space-x-4 shrink-0">
+            <span class="hidden lg:inline text-[10px] font-cyber px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 to-purple-500/10 text-pink-400 border border-pink-500/20">
+                ✨ PRINCESS OS: MULTI-ACTIVE
+            </span>
+            <button onclick="openCvModal()" class="font-cyber text-[10px] px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold border border-pink-500/30 shadow-[0_0_15px_rgba(255,0,127,0.3)] transition-all transform active:scale-95 flex items-center gap-1">
+                <i class="bi bi-file-earmark-arrow-down-fill"></i> CV
+            </button>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="xl:hidden text-white hover:text-pink-500 text-2xl transition-all p-1 focus:outline-none">
+            <i id="burger-icon" class="bi bi-list"></i>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-72 z-40 transform translate-x-full transition-transform duration-300 ease-in-out xl:hidden pt-24 px-6 flex flex-col space-y-3 font-cyber uppercase tracking-widest text-xs overflow-y-auto">
+        <a onclick="toggleMobileMenu();" href="index.html" class="text-white py-2 border-b border-pink-500 transition-all">Home</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="about.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">About</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="skills.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Skills</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="projects.html" class="text-gray-400 hover:text-purple-400 py-2 border-b border-white/5 transition-all">Projects</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="arcade.html" class="text-gray-400 hover:text-yellow-400 py-2 border-b border-white/5 transition-all"><i class="bi bi-joystick mr-2"></i>Arcade</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="blog.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Blog</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="dashboard.html" class="text-gray-400 hover:text-cyan-400 py-2 border-b border-white/5 transition-all"><i class="bi bi-cpu mr-2"></i>Dashboard</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="terminal.html" class="text-gray-400 hover:text-green-400 py-2 border-b border-white/5 transition-all"><i class="bi bi-terminal mr-2"></i>Terminal</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="changelog.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Changelog</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="settings.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Config</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="contact.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Contact</a>
+        <button onclick="toggleMobileMenu(); openCvModal()" class="w-full text-center font-cyber text-[11px] mt-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold">
+            <i class="bi bi-file-earmark-arrow-down-fill mr-1"></i> VIEW CV
+        </button>
+    </div>
+
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-32 pb-20 md:px-16">
+        <div class="max-w-4xl mx-auto space-y-6" data-aos="zoom-in">
+            <span class="text-xs font-cyber tracking-[0.3em] uppercase bg-pink-500/10 text-pink-400 px-4 py-1.5 rounded-full border border-pink-500/20">
+                SYSTEM CORE INITIALIZED
+            </span>
+            
+            <h1 class="text-4xl md:text-7xl font-black font-cyber tracking-wide min-h-[120px] md:min-h-[160px] flex items-center justify-center">
+                <span id="typing-text" class="cyber-pink-text text-smooth-transition text-clear cyber-cursor"></span>
+            </h1>
+
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto font-mono leading-relaxed">
+                Kiber-makon interfeyslari, interaktiv arxitektura va yuqori darajadagi JavaScript kod mantiqlari bilan ishlovchi raqamli dunyo loyihasi.
+            </p>
+
+            <div class="pt-6 flex flex-wrap justify-center gap-4 font-cyber text-xs uppercase tracking-widest">
+                <a href="projects.html" onclick="playCyberSound()" class="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white px-8 py-3.5 rounded-xl shadow-lg shadow-pink-500/20 active:scale-95 transition-all border border-pink-500/30">
+                    LOYIHALARNI KO'RISH
+                </a>
+                
+                <button onclick="openCvModal()" class="bg-slate-950/60 hover:bg-slate-950 text-pink-400 px-8 py-3.5 rounded-xl border border-pink-500/30 active:scale-95 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(255,0,127,0.1)]">
+                    <i class="bi bi-file-earmark-person-fill text-sm"></i> RESUME (CV)
+                </button>
+
+                <a href="arcade.html" onclick="playCyberSound()" class="bg-slate-950/60 hover:bg-slate-950 text-yellow-400 px-8 py-3.5 rounded-xl border border-yellow-400/30 active:scale-95 transition-all flex items-center gap-2 shared-btn">
+                    <i class="bi bi-joystick text-sm"></i> O'YINLAR STANSIYASI
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="cv-modal" class="fixed inset-0 z-[150] hidden flex items-center justify-center bg-black/80 backdrop-blur-md transition-all duration-300">
+        <div class="fatima-card max-w-2xl w-full mx-4 p-6 md:p-8 border-2 overflow-y-auto max-h-[90vh]">
+            
+            <div class="flex justify-between items-center border-b border-pink-500/20 pb-4 mb-6">
+                <h3 class="font-cyber text-xl font-black text-pink-400 tracking-wider">RESUME // CYBER PRINCESS</h3>
+                <button onclick="closeCvModal()" class="text-gray-400 hover:text-pink-500 transition-all text-2xl">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6 text-sm font-mono text-pink-100">
+                <div class="text-center md:text-left md:flex justify-between items-start border-b border-pink-500/10 pb-4">
+                    <div>
+                        <h4 class="text-2xl font-cyber font-bold text-white tracking-wide">FATIMA</h4>
+                        <p class="text-xs text-purple-400 mt-1">// Junior Frontend Developer & UI Specialist</p>
+                    </div>
+                    <div class="text-xs text-gray-400 space-y-1 mt-3 md:mt-0 text-left md:text-right">
+                        <p><i class="bi bi-envelope-fill text-pink-400"></i> fatima.dev@email.com</p>
+                        <p><i class="bi bi-telephone-fill text-pink-400"></i> +998 (90) 123-4567</p>
+                        <p><i class="bi bi-geo-alt-fill text-pink-400"></i> Tashkent, Uzbekistan</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-pink-400 font-cyber font-bold text-xs uppercase tracking-widest mb-2">✨ Summary</h5>
+                    <p class="text-xs leading-relaxed text-gray-300">
+                        Nafis va yuqori darajada kreativ veb-interfeyslarni yaratishga qiziquvchi Frontend dasturchi. Kod yozishda estetika va zamonaviy UI/UX dizayn qoidalariga to‘liq amal qilaman.
+                    </p>
+                </div>
+
+                <div>
+                    <h5 class="text-pink-400 font-cyber font-bold text-xs uppercase tracking-widest mb-2">💻 Skills</h5>
+                    <div class="flex flex-wrap gap-2 text-[11px]">
+                        <span class="px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-300">HTML5 / CSS3</span>
+                        <span class="px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-300">Tailwind CSS</span>
+                        <span class="px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-300">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-300">Git / GitHub</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-pink-500/20 flex flex-col sm:flex-row gap-3 justify-end">
+                <button onclick="closeCvModal()" class="px-5 py-2.5 rounded-xl border border-gray-600 text-gray-400 hover:text-white transition-all text-xs font-cyber">
+                    CLOSE
+                </button>
+                <a href="assets/fatima-cv.pdf" download="Fatima_CV.pdf" onclick="playCyberSound()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold transition-all text-xs font-cyber shadow-lg flex items-center justify-center gap-2">
+                    <i class="bi bi-download"></i> DOWNLOAD PDF
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="border-t border-pink-500/10 bg-[#020010] py-8 text-center text-gray-600 text-[11px] font-mono tracking-widest uppercase">
+        <p>&copy; 2026 FATIMA // SHIELD PRINCESS OPERATOR. CORE MASTER IN VS CODE ENVIRONMENT.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 750, once: true });
+        
+        // MOBIL MENYUNI MASHOQLASH FUNKSIYASI
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('burger-icon');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+                icon.className = "bi bi-x-lg";
+            } else {
+                menu.classList.add('translate-x-full');
+                icon.className = "bi bi-list";
+            }
+        }
+
+        function playCyberSound() { 
+            const audio = document.getElementById('cyber-click'); 
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(() => {}); 
+            }
+        }
+
+        // CV MODAL FUNKSIYALARI
+        function openCvModal() {
+            playCyberSound();
+            const modal = document.getElementById('cv-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeCvModal() {
+            playCyberSound();
+            const modal = document.getElementById('cv-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('cv-modal');
+            if (event.target == modal) {
+                closeCvModal();
+            }
+        }
+
+        // TYPING ALGORITMI
+        const phrases = ["FATIMA", "FRONTEND DEVELOPER"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingTextElement = document.getElementById("typing-text");
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (!isDeleting) {
+                typingTextElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === currentPhrase.length) {
+                    setTimeout(() => {
+                        typingTextElement.classList.replace("text-clear", "text-blurred");
+                        setTimeout(() => {
+                            isDeleting = true;
+                            typeEffect();
+                        }, 500);
+                    }, 2500);
+                    return;
+                }
+                setTimeout(typeEffect, 120);
+            } else {
+                charIndex = 0;
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                
+                typingTextElement.textContent = "";
+                typingTextElement.classList.replace("text-blurred", "text-clear");
+                setTimeout(typeEffect, 200);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            typeEffect();
+        });
+
+        // SICHQONCHA EFFEKTI
+        document.addEventListener('mousemove', (e) => {
+            const colors = ['#ff007f', '#bd00ff', '#00f2fe', '#ffffff'];
+            for (let i = 0; i < 2; i++) {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('magic-sparkle');
+                const size = Math.floor(Math.random() * 8) + 6 + 'px';
+                sparkle.style.width = size; 
+                sparkle.style.height = size; 
+                sparkle.style.background = randomColor;
+                sparkle.style.boxShadow = `0 0 10px ${randomColor}, 0 0 20px ${randomColor}`;
+                const offsetX = (Math.random() - 0.5) * 10; 
+                const offsetY = (Math.random() - 0.5) * 10;
+                sparkle.style.left = (e.clientX + offsetX) + 'px'; 
+                sparkle.style.top = (e.clientY + offsetY) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => { sparkle.remove(); }, 700);
+            }
+        });
+    </script>
+</body>
+</html>

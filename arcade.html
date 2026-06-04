@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade | Cyber Princess Fatima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #0b001a; color: #fdf2f8; overflow-x: hidden; position: relative; cursor: crosshair; }
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+
+        /* Qiz bolaga xos sehrli neon fon */
+        .animated-space-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: linear-gradient(125deg, #0b001a, #20003b, #100028, #2d004d);
+            background-size: 400% 400%; animation: gradientShift 18s ease infinite;
+        }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Pushti va nafis kosmik to'lqinlar */
+        .plasma-wave-1 {
+            position: fixed; width: 650px; height: 650px; background: radial-gradient(circle, rgba(244, 63, 94, 0.2) 0%, transparent 75%);
+            top: -15%; left: -5%; z-index: -1; animation: floatWave1 22s infinite alternate ease-in-out; filter: blur(50px); pointer-events: none;
+        }
+        .plasma-wave-2 {
+            position: fixed; width: 600px; height: 600px; background: radial-gradient(circle, rgba(217, 70, 239, 0.18) 0%, transparent 75%);
+            bottom: -10%; right: -5%; z-index: -1; animation: floatWave2 25s infinite alternate-reverse ease-in-out; filter: blur(60px); pointer-events: none;
+        }
+        @keyframes floatWave1 { 0% { transform: translate(0, 0) scale(1) rotate(0deg); } 100% { transform: translate(120px, 80px) scale(1.2) rotate(120deg); } }
+        @keyframes floatWave2 { 0% { transform: translate(0, 0) scale(1.1) rotate(0deg); } 100% { transform: translate(-100px, -120px) scale(0.9) rotate(-120deg); } }
+
+        .cyber-pink-text { color: #fff; text-shadow: 0 0 8px #fff, 0 0 15px #f43f5e, 0 0 30px #ec4899; }
+
+        /* Glamur kiber-kartalar */
+        .fatima-card {
+            background: rgba(20, 0, 40, 0.55); border: 2px solid rgba(244, 63, 94, 0.35);
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.15), inset 0 0 15px rgba(217, 70, 239, 0.1);
+            backdrop-filter: blur(30px); border-radius: 24px; position: relative; overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .fatima-card:hover { transform: translateY(-6px); border-color: #d946ef; box-shadow: 0 0 30px rgba(217, 70, 239, 0.45); }
+
+        .tictactoe-premium-card {
+            background: linear-gradient(135deg, rgba(25, 0, 50, 0.9), rgba(15, 0, 35, 0.95)) !important;
+            border: 3px solid #f43f5e !important;
+            box-shadow: 0 0 35px rgba(244, 63, 94, 0.5), inset 0 0 25px rgba(244, 63, 94, 0.2) !important;
+        }
+
+        /* Sehli yulduzchalar kursor effekti uchun */
+        .magic-sparkle {
+            position: fixed; pointer-events: none; border-radius: 50%; z-index: 9999;
+            transform: translate(-50%, -50%); opacity: 1; animation: sparkleFade 0.6s forwards ease-out;
+        }
+        @keyframes sparkleFade { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+
+        .cyber-page-section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 140px; padding-bottom: 60px; }
+        
+        .game-display-container {
+            width: 100%; height: 190px; background-color: #0c001f; border-radius: 18px;
+            border: 1px solid rgba(244, 63, 94, 0.15); position: relative; overflow: hidden;
+        }
+        .game-poster {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: all 0.4s ease;
+        }
+        .fatima-card:hover .game-poster { transform: scale(1.05); opacity: 1; }
+
+        /* Mobil menyu yon panel dizayni */
+        #mobile-menu {
+            background: rgba(15, 0, 35, 0.98);
+            box-shadow: -10px 0 30px rgba(244, 63, 94, 0.25);
+            border-left: 2px solid #f43f5e;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-pink-500 selection:text-white">
+
+    <div class="animated-space-bg"></div>
+    <div class="plasma-wave-1"></div>
+    <div class="plasma-wave-2"></div>
+
+    <audio id="cyber-click" src="https://actions.google.com/sounds/v1/digital_watch/digital_watch_alarm_long.ogg" preload="auto"></audio>
+    <audio id="cyber-bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" loop preload="auto"></audio>
+
+    <div id="arcade-auth-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#070014]/95 backdrop-blur-lg transition-all duration-500">
+        <div class="text-center space-y-6 max-w-sm px-6">
+            <h1 class="font-cyber text-3xl font-black text-pink-400 tracking-widest drop-shadow-[0_0_15px_#f43f5e]">PINK ENGINE v3</h1>
+            <p class="font-mono text-xs text-fuchsia-400">// Fatima malika olami uchun maxsus, eng yuqori tavsiyadagi yoqimli hit kuylarni yoqish.</p>
+            <button onclick="startArcadeSystem()" class="w-full font-cyber font-bold text-xs tracking-widest bg-gradient-to-r from-pink-500 via-fuchsia-600 to-purple-500 hover:from-pink-400 hover:to-purple-400 text-white py-4 rounded-2xl shadow-[0_0_30px_rgba(244,63,94,0.6)] border border-white/20 transition-all transform active:scale-95">
+                ACTIVATE MAGICAL MATRIX
+            </button>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#0b001a]/85 backdrop-blur-3xl border-b border-pink-500/10 py-3 px-4 md:px-8 lg:px-12 flex justify-between items-center">
+        <div class="text-2xl font-black font-cyber tracking-widest cyber-pink-text flex items-center gap-1.5 shrink-0">
+            FATIMA <i class="bi bi-sparkles text-pink-400 text-xs animate-pulse"></i>
+        </div>
+        
+        <div class="hidden xl:flex items-center space-x-4 font-cyber text-[10px] uppercase tracking-wider">
+            <a href="index.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Home</a>
+            <a href="about.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">About</a>
+            <a href="skills.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Skills</a>
+            <a href="projects.html" onclick="playCyberSound()" class="text-gray-400 hover:text-fuchsia-400 transition-all">Projects</a>
+            <a href="arcade.html" onclick="playCyberSound()" class="text-white border-b-2 border-pink-400 pb-1 flex items-center gap-1"><i class="bi bi-controller text-pink-400"></i> Arcade</a>
+            <a href="blog.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Blog</a>
+            <a href="dashboard.html" onclick="playCyberSound()" class="text-gray-400 hover:text-cyan-400 transition-all"><i class="bi bi-cpu"></i> Dashboard</a>
+            <a href="terminal.html" onclick="playCyberSound()" class="text-gray-400 hover:text-green-400 transition-all"><i class="bi bi-terminal"></i> Terminal</a>
+            <a href="changelog.html" onclick="playCyberSound()" class="text-gray-400 hover:text-orange-400 transition-all">Changelog</a>
+            <a href="settings.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Config</a>
+            <a href="contact.html" onclick="playCyberSound()" class="text-gray-400 hover:text-pink-400 transition-all">Contact</a>
+        </div>
+        
+        <div class="hidden sm:flex items-center gap-3 shrink-0">
+            <button id="sound-toggle-btn" onclick="toggleSoundSystem()" class="font-cyber text-[10px] px-3 py-1.5 rounded-xl bg-pink-500/10 text-pink-400 border border-pink-500/30 shadow-md transition-all hover:bg-pink-500/20 flex items-center gap-1.5">
+                <i id="sound-icon" class="bi bi-music-note-beamed text-xs"></i> <span id="sound-text">MELODY ON</span>
+            </button>
+            <span class="hidden lg:inline-block text-[10px] font-cyber px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/20 to-fuchsia-500/20 text-pink-400 border border-pink-500/30 shadow-lg animate-pulse">
+                💖 KAWAII MATRIX
+            </span>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="xl:hidden text-white hover:text-pink-500 text-2xl transition-all p-1 focus:outline-none">
+            <i id="burger-icon" class="bi bi-list"></i>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-72 z-40 transform translate-x-full transition-transform duration-300 ease-in-out xl:hidden pt-24 px-6 flex flex-col space-y-4 font-cyber uppercase tracking-widest text-sm">
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="index.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Home</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="about.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">About</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="skills.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Skills</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="projects.html" class="text-gray-400 hover:text-fuchsia-400 py-2 border-b border-white/5 transition-all">Projects</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="arcade.html" class="text-white py-2 border-b border-pink-400 transition-all"><i class="bi bi-controller mr-2"></i>Arcade</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="blog.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Blog</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="dashboard.html" class="text-gray-400 hover:text-cyan-400 py-2 border-b border-white/5 transition-all"><i class="bi bi-cpu mr-2"></i>Dashboard</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="terminal.html" class="text-gray-400 hover:text-green-400 py-2 border-b border-white/5 transition-all"><i class="bi bi-terminal mr-2"></i>Terminal</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="changelog.html" class="text-gray-400 hover:text-orange-400 py-2 border-b border-white/5 transition-all">Changelog</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="settings.html" class="text-gray-400 hover:text-pink-400 py-2 border-b border-white/5 transition-all">Config</a>
+        <a onclick="toggleMobileMenu(); playCyberSound()" href="contact.html" class="text-gray-400 hover:text-pink-400 py-2 transition-all">Contact</a>
+    </div>
+
+    <section id="arcade" class="cyber-page-section bg-black/30 border-t border-pink-500/10 px-4 md:px-16">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-black font-cyber text-pink-400 flex items-center justify-center gap-3 drop-shadow-[0_0_10px_rgba(244,63,94,0.4)]">
+                    <i class="bi bi-stars text-2xl text-fuchsia-400 animate-pulse"></i> ARCADE CENTRAL [RECOMMENDED]
+                </h2>
+                <p class="text-fuchsia-300 text-xs font-mono tracking-widest mt-1">GLOBAL TRENDDAGI ENG REK VA LUXURY RETRO O‘YINLAR MATRITASI</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="fatima-card p-5 flex flex-col justify-between" data-aos="fade-up">
+                    <div class="space-y-3">
+                        <h3 class="font-cyber font-bold text-white text-base tracking-wide flex justify-between items-center">
+                            <span>Pac-Man Classic Retro</span>
+                            <span class="text-xs font-mono text-pink-400 font-bold">★ LADY CHOICE</span>
+                        </h3>
+                        <div class="game-display-container">
+                            <img src="https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?q=80&w=600&auto=format&fit=crop" class="game-poster" alt="Pacman Screen">
+                        </div>
+                        <p class="text-xs text-pink-200/60 font-mono">// Eng ommabop klassik labirint va AI dushmanlarga qarshi original Pac-Man o‘yini.</p>
+                    </div>
+                    <button onclick="launchStableGame('https://pacman.live/play.html')" class="w-full mt-4 bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-400 hover:to-fuchsia-500 text-white font-cyber font-bold text-xs tracking-widest py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">PLAY NOW <i class="bi bi-heart-fill text-[10px]"></i></button>
+                </div>
+
+                <div class="fatima-card p-5 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="50">
+                    <div class="space-y-3">
+                        <h3 class="font-cyber font-bold text-white text-base tracking-wide flex justify-between items-center">
+                            <span>Cyber Flappy Bird</span>
+                            <span class="text-xs font-mono text-fuchsia-400 font-bold">⚡ PREMIUM REK</span>
+                        </h3>
+                        <div class="game-display-container">
+                            <img src="https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=600&auto=format&fit=crop" class="game-poster" alt="Flappy Bird Screen">
+                        </div>
+                        <p class="text-xs text-pink-200/60 font-mono">// To‘siqlardan uchib o‘tishga asoslangan global trenddagi retro qushcha o‘yini.</p>
+                    </div>
+                    <button onclick="launchStableGame('https://flappybird.io/')" class="w-full mt-4 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-cyber text-xs tracking-widest py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">PLAY NOW <i class="bi bi-heart-fill text-[10px]"></i></button>
+                </div>
+
+                <div class="fatima-card p-5 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div class="space-y-3">
+                        <h3 class="font-cyber font-bold text-white text-base tracking-wide flex justify-between items-center">
+                            <span>Cyber Space Invaders</span>
+                            <span class="text-xs font-mono text-pink-400 font-bold">🔥 GLOBAL TREND</span>
+                        </h3>
+                        <div class="game-display-container">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop" class="game-poster" alt="Space Invaders Screen">
+                        </div>
+                        <p class="text-xs text-pink-200/60 font-mono">// Kosmik yulduzlar va dushman kemalariga qarshi retro otishma strategiya o‘yini.</p>
+                    </div>
+                    <button onclick="launchStableGame('https://freeinvaders.org/')" class="w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-500 hover:to-purple-500 text-white font-cyber text-xs tracking-widest py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">PLAY NOW <i class="bi bi-heart-fill text-[10px]"></i></button>
+                </div>
+
+                <div class="fatima-card p-5 flex flex-col justify-between" data-aos="fade-up">
+                    <div class="space-y-3">
+                        <h3 class="font-cyber font-bold text-white text-base tracking-wide flex justify-between items-center">
+                            <span>Neon Hextris Core</span>
+                            <span class="text-xs font-mono text-fuchsia-400 font-bold">✨ ELITE CHROME</span>
+                        </h3>
+                        <div class="game-display-container">
+                            <img src="https://images.unsplash.com/photo-1605899435973-ca2d1a8861cf?q=80&w=600&auto=format&fit=crop" class="game-poster" alt="Tetris Screen">
+                        </div>
+                        <p class="text-xs text-pink-200/60 font-mono">// Yorqin rangli geometrik neon bloklarni tezkorlik bilan joylashtirish tetrisi.</p>
+                    </div>
+                    <button onclick="launchStableGame('https://hextris.io/')" class="w-full mt-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-cyber text-xs tracking-widest py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">PLAY NOW <i class="bi bi-heart-fill text-[10px]"></i></button>
+                </div>
+
+                <div class="fatima-card tictactoe-premium-card p-5 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="50">
+                    <div class="space-y-3">
+                        <h3 class="font-cyber font-bold text-base tracking-wide flex justify-between items-center">
+                            <span class="text-pink-400 drop-shadow-[0_0_12px_#f43f5e]">Tic-Tac-Toe Core</span>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white/20 text-white border border-white/40 shadow-[0_0_10px_rgba(255,255,255,0.3)] animate-pulse">LUXURY REK</span>
+                        </h3>
+                        <div class="game-display-container border-2 border-pink-500/40 shadow-[0_0_15px_rgba(244,63,94,0.3)]">
+                            <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=600&auto=format&fit=crop" class="game-poster" alt="TicTacToe Neon Matrix Screen">
+                        </div>
+                        <p class="text-xs text-pink-300 font-cyber font-medium tracking-wide drop-shadow-[0_0_5px_rgba(244,63,94,0.4)]">// SUN'IY INTELLEKTGA QARSHI ULTRA-NEON KRESTIK-NOLIK MATRIX O'YINI.</p>
+                    </div>
+                    <button onclick="launchStableGame('https://playtictactoe.org/')" class="w-full mt-4 bg-gradient-to-r from-pink-500 via-fuchsia-600 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-cyber font-bold text-xs tracking-widest py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(244,63,94,0.5)] flex items-center justify-center gap-2 border border-pink-300/40">PLAY NOW <i class="bi bi-heart-fill text-[11px]"></i></button>
+                </div>
+
+                <div class="fatima-card p-5 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div class="space-y-3">
+                        <h3 class="font-cyber font-bold text-white text-base tracking-wide flex justify-between items-center">
+                            <span>2048 Puzzle Game</span>
+                            <span class="text-xs font-mono text-pink-400 font-bold">💎 HIGH RECOMMENDED</span>
+                        </h3>
+                        <div class="game-display-container">
+                            <img src="https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?q=80&w=600&auto=format&fit=crop" class="game-poster" alt="2048 Screen">
+                        </div>
+                        <p class="text-xs text-pink-200/60 font-mono">// Matematik raqamlarni bir-biri ustiga chiroyli surish intellektual boshqotirmasi.</p>
+                    </div>
+                    <button onclick="launchStableGame('https://play2048.co/')" class="w-full mt-4 bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-500 hover:to-fuchsia-500 text-white font-cyber text-xs tracking-widest py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">PLAY NOW <i class="bi bi-heart-fill text-[10px]"></i></button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-pink-500/10 bg-[#060012] py-8 text-center text-pink-300/40 text-[11px] font-mono tracking-widest uppercase">
+        <p>&copy; 2026 FATIMA // CYBER PRINCESS OPERATOR. QUEEN IN CORE ENV.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 750, once: true });
+        
+        let isSoundEnabled = true;
+        const bgMusic = document.getElementById('cyber-bg-music');
+
+        // MOBIL MENYUNI OCHISH VA YOPISH FUNKSIYASI
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('burger-icon');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+                icon.className = "bi bi-x-lg";
+            } else {
+                menu.classList.add('translate-x-full');
+                icon.className = "bi bi-list";
+            }
+        }
+
+        function startArcadeSystem() {
+            const overlay = document.getElementById('arcade-auth-overlay');
+            if (overlay) overlay.style.opacity = '0';
+            setTimeout(() => { if (overlay) overlay.remove(); }, 500);
+
+            if (bgMusic) {
+                bgMusic.volume = 0.25; 
+                bgMusic.play().catch(err => console.log("Ovoz xatosi:", err));
+            }
+            playCyberSound();
+        }
+
+        function playCyberSound() { 
+            if (!isSoundEnabled) return; 
+            const audio = document.getElementById('cyber-click'); 
+            if (audio) { 
+                audio.currentTime = 0; 
+                audio.play().catch((e)=> {}); 
+            } 
+        }
+
+        function toggleSoundSystem() {
+            isSoundEnabled = !isSoundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            const btn = document.getElementById('sound-toggle-btn');
+
+            if (isSoundEnabled) {
+                icon.className = "bi bi-music-note-beamed text-sm";
+                text.innerText = "MELODY ON";
+                btn.style.borderColor = "rgba(244, 63, 94, 0.4)";
+                btn.style.color = "#f43f5e";
+                if (bgMusic) bgMusic.play();
+                playCyberSound();
+            } else {
+                icon.className = "bi bi-music-note-slash text-sm text-gray-500";
+                text.innerText = "MELODY OFF";
+                btn.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                btn.style.color = "#9ca3af";
+                if (bgMusic) bgMusic.pause();
+            }
+        }
+
+        function launchStableGame(url) {
+            playCyberSound(); 
+            setTimeout(() => { window.open(url, '_blank'); }, 50);
+        }
+
+        /* QIZ BOLAGA XOS JILVAKOR YULDUZCHALAR EFFEKTI */
+        document.addEventListener('mousemove', (e) => {
+            const colors = ['#f43f5e', '#d946ef', '#ff79c6', '#ffffff'];
+            for (let i = 0; i < 2; i++) {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('magic-sparkle');
+                const size = Math.floor(Math.random() * 6) + 5 + 'px';
+                sparkle.style.width = size; 
+                sparkle.style.height = size; 
+                sparkle.style.background = randomColor;
+                sparkle.style.boxShadow = `0 0 10px ${randomColor}, 0 0 20px ${randomColor}`;
+                sparkle.style.left = (e.clientX + (Math.random() - 0.5) * 12) + 'px'; 
+                sparkle.style.top = (e.clientY + (Math.random() - 0.5) * 12) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => { sparkle.remove(); }, 600);
+            }
+        });
+    </script>
+</body>
+</html>
